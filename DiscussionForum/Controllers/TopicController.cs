@@ -99,7 +99,6 @@ namespace DiscussionForum.Controllers
         }
 
         // Display topic details and replies
-        // Display topic details and replies
         public async Task<IActionResult> Details(int id)
         {
             var topic = await _context.Topics
@@ -220,8 +219,11 @@ namespace DiscussionForum.Controllers
 
             TempData["SuccessMessage"] = "Topic updated successfully.";
 
+            // Return to the discussion board topic listing.
             return RedirectToAction(
-                "Details", new { id = topic.TopicId });
+                "ViewDiscussion",
+                "DiscussionBoard",
+                new { id = topic.BoardId });
         }
 
         // Delete a topic and its associated replies
@@ -342,7 +344,9 @@ namespace DiscussionForum.Controllers
             _context.Replies.Add(reply);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction("Details", new { id = topicId });
+            // Return to topic details after posting a reply.
+            return RedirectToAction(
+                "Details", new { id = topicId });
         }
 
         // Display the edit reply page
