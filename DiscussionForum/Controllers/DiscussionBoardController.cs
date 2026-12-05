@@ -33,39 +33,39 @@ namespace DiscussionForum.Controllers
         }
 
         // Display discussion boards for the selected course
-        public async Task<IActionResult> Index(int? courseId, int? boardId)
+        public async Task<IActionResult> Index(string? courseId, int? boardId)
         {
             // If coming from a topic page, get the course from its discussion board.
             if (boardId.HasValue)
             {
                 courseId = await _context.DiscussionBoards
                     .Where(b => b.BoardId == boardId.Value)
-                    .Select(b => (int?)b.CourseId)
+                    .Select(b => b.CourseId)
                     .FirstOrDefaultAsync();
 
-                if (!courseId.HasValue)
+                if (courseId == null)
                 {
                     return NotFound("Discussion board not found.");
                 }
             }
 
-            if (!courseId.HasValue)
+            if (string.IsNullOrEmpty(courseId))
             {
                 return RedirectToAction("Index", "Courses");
             }
 
             var boards = await _context.DiscussionBoards
-                .Where(b => b.CourseId == courseId.Value)
+                .Where(b => b.CourseId == courseId)
                 .ToListAsync();
 
-            ViewBag.CourseId = courseId.Value;
+            ViewBag.CourseId = courseId;
             ViewBag.IsAdmin = await IsAdminAsync();
 
             return View(boards);
         }
 
         // Display Create Board page (Admin only)
-        public async Task<IActionResult> Create(int? courseId)
+        public async Task<IActionResult> Create(string? courseId)
         {
             if (!await IsAdminAsync())
             {
@@ -75,9 +75,9 @@ namespace DiscussionForum.Controllers
                 return RedirectToAction("Index", new { courseId });
             }
 
-            if (courseId.HasValue)
+            if (!string.IsNullOrEmpty(courseId))
             {
-                ViewBag.CourseId = courseId.Value;
+                ViewBag.CourseId = courseId;
             }
 
             return View();

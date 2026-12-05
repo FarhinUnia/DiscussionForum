@@ -11,8 +11,7 @@ namespace DiscussionForum.Models
         public int BoardId { get; set; }
 
         [Required(ErrorMessage = "Course ID is required.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Course ID must be greater than 0.")]
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
 
         [Required(ErrorMessage = "Title is required.")]
         [StringLength(100, MinimumLength = 3,

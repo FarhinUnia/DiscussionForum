@@ -2,7 +2,7 @@
 {
     public class CourseInfo
     {
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
 
         public string CourseCode { get; set; }
 

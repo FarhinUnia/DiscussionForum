@@ -21,7 +21,7 @@ namespace DiscussionForum.Tests
         {
             return new DiscussionBoard
             {
-                CourseId = 1,
+                CourseId = "1",
                 Title = "Programming",
                 Description = "Programming discussion board"
             };
@@ -30,7 +30,7 @@ namespace DiscussionForum.Tests
         // COURSE ID TESTS
 
         [Fact]
-        public void CourseId_One_IsValid()
+        public void CourseId_SeedCourseId_IsValid()
         {
             var board = CreateValidBoard();
 
@@ -38,19 +38,28 @@ namespace DiscussionForum.Tests
         }
 
         [Fact]
-        public void CourseId_Zero_IsInvalid()
+        public void CourseId_Uuid_IsValid()
         {
             var board = CreateValidBoard();
-            board.CourseId = 0;
+            board.CourseId = "550e8400-e29b-41d4-a716-446655440000";
+
+            Assert.True(IsBoardValid(board));
+        }
+
+        [Fact]
+        public void CourseId_Empty_IsInvalid()
+        {
+            var board = CreateValidBoard();
+            board.CourseId = "";
 
             Assert.False(IsBoardValid(board));
         }
 
         [Fact]
-        public void CourseId_Negative_IsInvalid()
+        public void CourseId_Null_IsInvalid()
         {
             var board = CreateValidBoard();
-            board.CourseId = -1;
+            board.CourseId = null;
 
             Assert.False(IsBoardValid(board));
         }

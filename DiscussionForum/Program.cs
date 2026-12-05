@@ -1,3 +1,4 @@
+
 using DiscussionForum.Services;
 using DiscussionForum.Data;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpContextAccessor();
 
+// Identity API
 builder.Services.AddHttpClient("IdentityApi", client =>
 {
     client.BaseAddress = new Uri(
@@ -19,11 +21,21 @@ builder.Services.AddHttpClient("IdentityApi", client =>
         ?? "http://host.docker.internal:3000/01-identity-users/");
 });
 
+// Module 2 Course API
+builder.Services.AddHttpClient<CourseService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["CourseApi:BaseUrl"]
+        ?? "http://host.docker.internal:3000/");
+});
+
 builder.Services.AddScoped<IdentityService>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

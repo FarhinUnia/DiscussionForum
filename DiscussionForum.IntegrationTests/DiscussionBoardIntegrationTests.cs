@@ -3,6 +3,7 @@ using DiscussionForum.Data;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -17,11 +18,12 @@ namespace DiscussionForum.IntegrationTests
         {
             // Arrange
             using var factory = new CustomWebApplicationFactory();
+
             using var client = factory.CreateClient(
-    new WebApplicationFactoryClientOptions
-    {
-        AllowAutoRedirect = false
-    });
+                new WebApplicationFactoryClientOptions
+                {
+                    AllowAutoRedirect = false
+                });
 
             var boardData = new FormUrlEncodedContent(
                 new[]
@@ -51,7 +53,7 @@ namespace DiscussionForum.IntegrationTests
                 .FirstOrDefaultAsync(b => b.Title == "Integration Test Board");
 
             Assert.NotNull(board);
-            Assert.Equal(1, board.CourseId);
+            Assert.Equal("1", board.CourseId);
             Assert.Equal("Board created during integration testing", board.Description);
         }
     }
